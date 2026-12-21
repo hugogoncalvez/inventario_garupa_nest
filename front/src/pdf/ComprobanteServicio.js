@@ -1,19 +1,7 @@
 import { muniLogo, infoLogo } from './logo';
-
-let _pdfMake = null; // Variable para almacenar pdfMake después de la carga dinámica
-
-async function loadPdfMakeAndFonts() {
-    if (!_pdfMake) {
-        const pdfMakeModule = await import('pdfmake/build/pdfmake');
-        const pdfFontsModule = await import('pdfmake/build/vfs_fonts');
-        _pdfMake = pdfMakeModule.default;
-        _pdfMake.vfs = pdfFontsModule.default.pdfMake.vfs;
-    }
-    return _pdfMake;
-}
+import pdfMake from "./pdfMakeSetup";
 
 const ComprobanteServicio = async (orden) => { // Hacer la función asíncrona
-    const pdfMake = await loadPdfMakeAndFonts(); // Cargar pdfmake dinámicamente
 
     const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 

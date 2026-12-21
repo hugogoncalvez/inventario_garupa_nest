@@ -1,6 +1,5 @@
 import { muniLogo, infoLogo } from './logo'
-import pdfMake from "pdfmake/build/pdfmake";
-import "pdfmake/build/vfs_fonts";
+import pdfMake from "./pdfMakeSetup";
 
 // let _pdfMake = null; // Variable para almacenar pdfMake después de la carga dinámica
 

@@ -1,6 +1,5 @@
 import { muniLogo, infoLogo } from './logo';
-import pdfMake from "pdfmake/build/pdfmake";
-import "pdfmake/build/vfs_fonts";
+import pdfMake from "./pdfMakeSetup";
 
 const ActaEntregaTintasPdf = (entregaData) => {
     // La data ahora contiene un array 'items', una sola 'area', y el 'usuario'

@@ -1,6 +1,5 @@
 import { muniLogo, infoLogo } from './logo';
-import pdfMake from 'pdfmake/build/pdfmake';
-import 'pdfmake/build/vfs_fonts';
+import pdfMake from './pdfMakeSetup';
 
 const ReporteComprasPdf = (reporteData, fechaDesde, fechaHasta) => {
 

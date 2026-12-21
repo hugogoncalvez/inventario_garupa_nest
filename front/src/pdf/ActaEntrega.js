@@ -1,5 +1,4 @@
-import pdfMake from "pdfmake/build/pdfmake";
-import "pdfmake/build/vfs_fonts";
+import pdfMake from "./pdfMakeSetup";
 
 import { muniLogo, infoLogo } from './logo'
 
