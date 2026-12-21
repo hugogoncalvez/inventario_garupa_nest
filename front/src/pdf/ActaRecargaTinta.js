@@ -1,7 +1,7 @@
 import { muniLogo, infoLogo } from './logo';
 import pdfMake from "./pdfMakeSetup";
 
-const ActaRecargaTintaPdf = (recargaData) => {
+const ActaRecargaTintaPdf = (recargaData, targetWindow = null) => {
 
     const { insumoGranel, cartucho, impresora, area, usuario, cantidadInsumo, cantidadCartuchos, fechaRecarga } = recargaData;
 
@@ -104,7 +104,12 @@ const ActaRecargaTintaPdf = (recargaData) => {
         }
     };
 
-    pdfMake.createPdf(docDefinition).open();
+    const pdf = pdfMake.createPdf(docDefinition);
+    try {
+        pdf.open({}, targetWindow);
+    } catch (error) {
+        pdf.download('Acta de Recarga de Insumo.pdf');
+    }
 };
 
 export default ActaRecargaTintaPdf;

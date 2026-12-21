@@ -1,7 +1,7 @@
 import { muniLogo, infoLogo } from './logo';
 import pdfMake from "./pdfMakeSetup";
 
-const ActaEntregaTintasPdf = (entregaData) => {
+const ActaEntregaTintasPdf = (entregaData, targetWindow = null) => {
     // La data ahora contiene un array 'items', una sola 'area', y el 'usuario'
     const { items, area, usuario, fechaEntrega } = entregaData;
 
@@ -134,7 +134,12 @@ const ActaEntregaTintasPdf = (entregaData) => {
         }
     };
 
-    pdfMake.createPdf(docDefinition).open();
+    const pdf = pdfMake.createPdf(docDefinition);
+    try {
+        pdf.open({}, targetWindow);
+    } catch (error) {
+        pdf.download('Acta de Entrega de Insumos.pdf');
+    }
 };
 
 export default ActaEntregaTintasPdf;

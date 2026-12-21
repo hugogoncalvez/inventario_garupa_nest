@@ -135,6 +135,13 @@ export default function ModalRegistrarEntrega({ open, onClose, onEntregaExitosa 
         setLoading(true);
         setError('');
 
+        let pdfWindow = null;
+        try {
+            pdfWindow = window.open('', '_blank');
+        } catch {
+            pdfWindow = null;
+        }
+
         try {
             const payload = {
                 usuario_id: auth.id,
@@ -155,16 +162,24 @@ export default function ModalRegistrarEntrega({ open, onClose, onEntregaExitosa 
                 impresora: impresoras.find(imp => imp.id === item.impresora_id)
             }));
 
-            ActaEntregaTintasPdf({
-                items: itemsParaPdf,
-                area: area,
-                usuario: auth,
-                fechaEntrega: fechaEntrega ? new Date(fechaEntrega + 'T12:00:00') : new Date()
-            });
+            try {
+                ActaEntregaTintasPdf({
+                    items: itemsParaPdf,
+                    area: area,
+                    usuario: auth,
+                    fechaEntrega: fechaEntrega ? new Date(fechaEntrega + 'T12:00:00') : new Date()
+                }, pdfWindow);
+                pdfWindow = null;
+            } catch (pdfError) {
+                console.error("Error al generar el acta PDF:", pdfError);
+                if (pdfWindow && !pdfWindow.closed) pdfWindow.close();
+                pdfWindow = null;
+            }
 
             onEntregaExitosa();
             onClose();
         } catch (err) {
+            if (pdfWindow && !pdfWindow.closed) pdfWindow.close();
             setError(err.response?.data?.message || "Error al registrar.");
             setLoading(false);
         }

@@ -78,6 +78,13 @@ export default function ModalRegistrarRecarga({ open, onClose, onRecargaExitosa 
             return;
         }
 
+        let pdfWindow = null;
+        try {
+            pdfWindow = window.open('', '_blank');
+        } catch {
+            pdfWindow = null;
+        }
+
         try {
             await api.post(`${URI}/tintas/movimientos/recarga`, {
                 insumo_granel_id: selectedInsumoGranelId,
@@ -94,21 +101,31 @@ export default function ModalRegistrarRecarga({ open, onClose, onRecargaExitosa 
             const areaSeleccionada = areas.find(a => a.id === selectedAreaId);
 
             if (insumoGranelSeleccionado && cartuchoSeleccionado && impresoraSeleccionada && areaSeleccionada) {
-                ActaRecargaTintaPdf({
-                    insumoGranel: insumoGranelSeleccionado,
-                    cartucho: cartuchoSeleccionado,
-                    impresora: impresoraSeleccionada,
-                    area: areaSeleccionada,
-                    usuario: auth,
-                    cantidadCartuchos: parseInt(cantidadCartuchos),
-                    cantidadInsumo: parseFloat(cantidadInsumo),
-                    fechaRecarga: new Date()
-                });
+                try {
+                    ActaRecargaTintaPdf({
+                        insumoGranel: insumoGranelSeleccionado,
+                        cartucho: cartuchoSeleccionado,
+                        impresora: impresoraSeleccionada,
+                        area: areaSeleccionada,
+                        usuario: auth,
+                        cantidadCartuchos: parseInt(cantidadCartuchos),
+                        cantidadInsumo: parseFloat(cantidadInsumo),
+                        fechaRecarga: new Date()
+                    }, pdfWindow);
+                    pdfWindow = null;
+                } catch (pdfError) {
+                    console.error("Error al generar el acta PDF:", pdfError);
+                    if (pdfWindow && !pdfWindow.closed) pdfWindow.close();
+                    pdfWindow = null;
+                }
             }
+
+            if (pdfWindow && !pdfWindow.closed) pdfWindow.close();
 
             onRecargaExitosa();
             onClose();
         } catch (err) {
+            if (pdfWindow && !pdfWindow.closed) pdfWindow.close();
             setError(err.response?.data?.message || "Error al registrar.");
         }
     };
